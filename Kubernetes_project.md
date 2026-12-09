@@ -1,8 +1,8 @@
-##Kubernetes 
+## Kubernetes 
 
 This is a document of what I did to learn Kubernetes and understand how they work in a real enterprise environment I want to test locally before I try it out in AWS as EKS service 
 
-##Set-up
+## Set-up
 
 For this project I'm running it local on my windows laptop and using a WSL2 (ubuntu) in my windows environment. After installing WSL2 in PowerShell I install the ubuntu application from the windows store and installed the Docker Desktop engine. For CLI tooling I downloaded kubectl to speak to Kubernetes api and got kind to orchestrate a multi-node Kubernetes clusters as Docker containers 
 
@@ -15,7 +15,7 @@ kind version 0.23.0
 batman@LAPTOP-EP6J64MO:~$ docker ps
 CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 
-##Cluster Time 
+## Cluster Time 
 
 In this part I am testing deploying containerized microservices to a multi-node Kubernetes cluster down below we made a yaml file with one control plane and three worker nodes the control node acts as a brain making decisions and managing cluster state and the worker nodes are the muscle running the application containers 
 
@@ -44,7 +44,7 @@ kubectl cluster-info --context kind-sec-lab
 
 Thanks for using kind! 
 
-##Control Node (Control Plane)
+## Control Node (Control Plane)
 I used the kind api to managed the Kubernetes cluster on my local computer using docker containers as the cluster nodes instead of virtual machines 
 
 batman@LAPTOP-EP6J64MO:~$ kubectl get nodes -o wide
@@ -77,7 +77,7 @@ kube-scheduler-sec-lab-control-plane            1/1     Running   0          10m
 
 
 
-##Testing a workload 
+## Testing a workload 
 After launching the cluster I wanted to test a workload and see how Kubernetes deployment works down below is a configuration of two NGINX web servers that uses worker nodes to run this application 
 
 apiVersion: apps/v1
@@ -114,7 +114,7 @@ deployment "security-test-web" successfully rolled out
 In the pods they use Deployment manage: ReplicaSet to ensure availavility is up with zero downtime even during updates 
 
 
-##Service Test
+## Service Test
 With the NGINX web server running on worker nodes I configured a ClusterIP service to route traffic across POD IP addresses and tested the service using a curl HTTP request to tested control-plane by termination a live pod instance 
 
 batman@LAPTOP-EP6J64MO:~$ cat <<EOF > test-service.yaml
